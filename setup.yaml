@@ -1,0 +1,14 @@
+name: insurance_fraud_analysis
+channels:
+  - defaults
+dependencies:
+  - python=3.9
+  - pandas
+  - numpy
+  - scikit-learn
+  - imbalanced-learn
+  - matplotlib
+  - seaborn
+  - xgboost
+  - shap
+  - jupyter
