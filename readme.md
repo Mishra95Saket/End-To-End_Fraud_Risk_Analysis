@@ -13,7 +13,7 @@ Using the **Insurance Claims dataset** (with fraud labels), this project perform
 ✔️ Evaluation and business insights  
 
 👉 **Dataset Source:** insurance_claims dataset from Mendeley Data  
-🔗 Link: https://data.mendeley.com/datasets/992mh7dk9y/2 :contentReference[oaicite:1]{index=1}
+🔗 Link: https://data.mendeley.com/datasets/992mh7dk9y/2
 
 ---
 
@@ -45,10 +45,14 @@ Using the **Insurance Claims dataset** (with fraud labels), this project perform
 
 ### Clone Repo
 ```bash
-git clone https://github.com/your_username/insurance-fraud-risk-analysis.git
-cd insurance-fraud-risk-analysis
+git clone https://github.com/Mishra95Saket/End-To-End_Fraud_Risk_Analysis.git
+cd End-To-End_Fraud_Risk_Analysis
+```
 
 ### Dependencies
-		pip install -r requirements.txt
+```bash
+conda env create -f setup.yaml
+conda activate insurance_fraud_analysis
+```
 
 
