@@ -33,11 +33,13 @@ Using the **Insurance Claims dataset** (with fraud labels), this project perform
 
 ---
 
-## 🧠 Analytics Summary
+## 🧠 What the Code Does
 
-✔ **EDA** reveals distributions, class imbalance, and correlations between features and fraud.  
-✔ **Balanced modeling** using SMOTE + tree-based learners outperforms baseline logistic regression.  
-✔ **SHAP feature importance** identifies top drivers of fraud risk for explainability.
+1. Turns the text columns into numeric ones
+2. Holds back 20% of claims for testing
+3. Balances the training claims with SMOTE, since fraud is the smaller group
+4. Trains an XGBoost classifier
+5. Reports precision, recall and ROC-AUC on the held-back claims
 
 ---
 
@@ -55,4 +57,17 @@ conda env create -f setup.yaml
 conda activate insurance_fraud_analysis
 ```
 
+### Run It
+Save the dataset as `data/insurance_claims.csv`, then run this from the repo folder:
 
+```python
+from source.data_loader import load_data
+from source.preprocessing import preprocess
+from source.model import build_xgb, train_model
+from source.evaluate import evaluate
+
+df = load_data("data/insurance_claims.csv")
+X_train, X_test, y_train, y_test = preprocess(df)
+model = train_model(build_xgb(), X_train, y_train)
+evaluate(model, X_test, y_test)
+```
